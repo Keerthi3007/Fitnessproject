@@ -1,0 +1,205 @@
+/* General Reset */
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f6f6f6;
+}
+
+/* Navbar */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #27c99b;
+    padding: 15px 30px;
+    color: white;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.navbar h2 {
+    margin: 0;
+    font-size: 26px;
+    font-weight: bold;
+}
+
+.navbar a {
+    color: white;
+    margin-left: 20px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s;
+}
+
+.navbar a:hover {
+    color: #ffe082;
+}
+
+/* Container */
+.container {
+    padding: 40px 20px;
+    text-align: center;
+}
+
+/* Headings */
+.container h1 {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.container p {
+    font-size: 18px;
+    color: #555;
+}
+
+/* Buttons */
+button, .btn {
+    background-color: #2196f3;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    margin: 15px 10px;
+    border-radius: 30px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+button:hover, .btn:hover {
+    background-color: #1976d2;
+}
+
+/* Input Fields */
+input, select {
+    padding: 10px;
+    margin: 10px 0;
+    width: 100%;
+    max-width: 300px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+/* Forms */
+form {
+    margin-top: 20px;
+}
+
+/* Tables */
+table {
+    width: 100%;
+    margin-top: 20px;
+    border-collapse: collapse;
+}
+
+table, th, td {
+    border: 1px solid #ddd;
+}
+
+th, td {
+    padding: 12px;
+    text-align: center;
+}
+
+th {
+    background-color: #4caf50;
+    color: white;
+}
+/* Dashboard Container */
+.dashboard {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 50px 20px;
+}
+
+/* Welcome Message */
+.dashboard h2 {
+    font-size: 28px;
+    margin-bottom: 30px;
+    color: #222;
+}
+
+/* Section Cards (Workout, Meal, Progress) */
+.section-card {
+    background-color: white;
+    width: 90%;
+    max-width: 500px;
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+.section-card h3 {
+    margin-bottom: 10px;
+    font-size: 22px;
+    color: #27c99b;
+}
+
+.section-card p {
+    font-size: 16px;
+    color: #777;
+}
+/* Animations */
+@keyframes fadeIn {
+    0% { opacity: 0; transform: translateY(-20px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideUp {
+    0% { opacity: 0; transform: translateY(30px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes popUp {
+    0% { opacity: 0; transform: scale(0.9); }
+    100% { opacity: 1; transform: scale(1); }
+}
+
+.animated-fade {
+    animation: fadeIn 1s ease-in-out;
+}
+
+.animated-slide {
+    animation: slideUp 1.2s ease-in-out;
+}
+
+.animated-pop {
+    animation: popUp 1s ease-in-out;
+}
+
+/* Enhance Card Hover Effect */
+.info-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 10px 18px rgba(0, 0, 0, 0.15);
+}
+
+/* Button Hover with Pulse */
+.custom-btn:hover {
+    background-color: #20b188;
+    box-shadow: 0 0 10px #27c99b, 0 0 20px #27c99b;
+    transform: scale(1.05);
+}
+.nav-buttons-container {
+    display: flex;
+    justify-content: center;
+    margin-top: 40px;
+    gap: 30px;
+}
+
+.nav-btn {
+    background-color: #25c89e;
+    color: white;
+    padding: 14px 30px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 18px;
+    transition: 0.3s ease;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+}
+
+.nav-btn:hover {
+    background-color: #1ca981;
+    transform: translateY(-4px) scale(1.05);
+}

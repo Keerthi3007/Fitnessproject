@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fitness Tracker</title>
+    <link rel="stylesheet" href="{% static 'fitness/style.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: url("{% static 'images/fitness-bg.jpg' %}") no-repeat center center fixed;
+            background-size: cover;
+            color: #fff;
+        }
+
+        .overlay {
+            background-color: rgba(0, 0, 0, 0.6); /* dark overlay for readability */
+            min-height: 100vh;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            background-color: rgba(0, 0, 0, 0.4);
+        }
+
+        .nav-left a, .nav-right a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+
+        .nav-left a:hover, .nav-right a:hover {
+            color: #ffeb3b;
+        }
+
+        .main-content {
+            text-align: center;
+            padding: 100px 20px;
+            animation: fadeIn 2s ease-in;
+        }
+
+        .main-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+        }
+
+        .main-content p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px auto;
+        }
+
+        .btns a {
+            background-color: white;
+            color: #3f5efb;
+            padding: 12px 25px;
+            margin: 10px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .btns a:hover {
+            background-color: #ffeb3b;
+            color: black;
+        }
+
+        @keyframes fadeIn {
+            0% { opacity: 0; transform: translateY(-20px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <div class="overlay">
+        <div class="navbar">
+            <div class="nav-left">
+                <a href="{% url 'workout' %}">Workout</a>
+                <a href="{% url 'meal' %}">Meal</a>
+                <a href="{% url 'progress' %}">Progress</a>
+            </div>
+            <div class="nav-right">
+                {% if user.is_authenticated %}
+                    <a href="{% url 'logout' %}">Logout</a>
+                {% else %}
+                    <a href="{% url 'login' %}">Login</a>
+                    <a href="{% url 'signup' %}">Sign Up</a>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="main-content">
+            <h1>Welcome to  Fitness Tracker</h1>
+            <p>Your personal assistant for a healthy life. Track your workouts, plan your meals, and monitor your progress—all in one place!</p>
+            <div class="btns">
+                <a href="{% url 'workout' %}">Start Workout</a>
+                <a href="{% url 'meal' %}">View Meal Plan</a>
+                <a href="{% url 'progress' %}">Check Progress</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

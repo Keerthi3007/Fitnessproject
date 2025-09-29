@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Workout Routine</title>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #ffe0d6;
+            text-align: center;
+        }
+        h1 {
+            font-size: 2.5em;
+            margin-top: 20px;
+            color: #333;
+        }
+        .container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin: 40px auto;
+            max-width: 1000px;
+        }
+        .card {
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            width: 250px;
+            padding: 15px;
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+        .card:hover {
+            transform: scale(1.03);
+        }
+        .card img {
+            width: 100%;
+            border-radius: 10px;
+            height: 150px;
+            object-fit: cover;
+        }
+        .card h3 {
+            margin-top: 10px;
+            font-size: 1.3em;
+            color: #222;
+        }
+        .timer {
+            font-size: 2em;
+            margin-top: 20px;
+            color: #000;
+        }
+    </style>
+</head>
+<body>
+    <h1>Workout Routine</h1>
+    <p>Click an exercise to start a 30-second timer.</p>
+
+    <div class="container">
+        {% for w in workouts %}
+        <div class="card" onclick="startTimer('{{ w.name }}')">
+            <img src="{{ w.image.url }}" alt="{{ w.name }}">
+            <h3>{{ w.name }}</h3>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="timer" id="timerDisplay"></div>
+
+    <script>
+        let countdown;
+        function startTimer(exercise) {
+            clearInterval(countdown);
+            let timeLeft = 30;
+            const display = document.getElementById("timerDisplay");
+            display.innerHTML = `⏱ ${exercise}: ${timeLeft}s`;
+            countdown = setInterval(() => {
+                timeLeft--;
+                if (timeLeft <= 0) {
+                    clearInterval(countdown);
+                    display.innerHTML = `✅ ${exercise} done!`;
+                } else {
+                    display.innerHTML = `⏱ ${exercise}: ${timeLeft}s`;
+                }
+            }, 1000);
+        }
+    </script>
+</body>
+</html>

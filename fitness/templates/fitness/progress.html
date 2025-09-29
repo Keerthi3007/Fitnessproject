@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fitness Tracker - Progress</title>
+    <link rel="stylesheet" href="{% static 'fitness/style.css' %}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(to right, #00c6ff, #0072ff);
+            color: white;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+        h2 {
+            text-align: center;
+            color: #ffeb3b;
+        }
+        .form-section, .table-section, .chart-section {
+            margin-top: 30px;
+        }
+        input[type="number"], input[type="date"] {
+            padding: 10px;
+            margin: 5px;
+            border: none;
+            border-radius: 5px;
+        }
+        button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            background: #ffeb3b;
+            color: black;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            padding: 10px;
+            border: 1px solid #fff;
+            text-align: center;
+        }
+        .summary {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 1.1rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Progress Tracker</h2>
+
+        <div class="form-section">
+            <form method="POST">
+                {% csrf_token %}
+                <input type="date" name="date" required>
+                <input type="number" name="weight" step="0.1" placeholder="Weight (kg)" required>
+                <input type="number" name="goal_weight" step="0.1" placeholder="Goal Weight (kg)">
+                <button type="submit">Add Entry</button>
+            </form>
+        </div>
+
+        <div class="table-section">
+            <h3>Weight Entries</h3>
+            <table>
+                <tr>
+                    <th>Date</th>
+                    <th>Weight (kg)</th>
+                </tr>
+                {% for entry in weights %}
+                <tr>
+                    <td>{{ entry.date }}</td>
+                    <td>{{ entry.weight }}</td>
+                </tr>
+                {% endfor %}
+            </table>
+        </div>
+
+        <div class="summary">
+            {% if initial_weight and latest_weight %}
+                <p>Initial Weight: {{ initial_weight }} kg</p>
+                <p>Latest Weight: {{ latest_weight }} kg</p>
+                <p>Total Change: {{ weight_change }} kg</p>
+                {% if goal_weight %}
+                    <p>Goal Weight: {{ goal_weight }} kg</p>
+                    <p>{{ goal_message }}</p>
+                {% endif %}
+            {% endif %}
+        </div>
+
+        <div class="chart-section">
+            <canvas id="weightChart"></canvas>
+        </div>
+    </div>
+
+    <script>
+        const ctx = document.getElementById('weightChart').getContext('2d');
+        const chart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: {{ dates|safe }},
+                datasets: [{
+                    label: 'Weight Over Time',
+                    data: {{ weights_data|safe }},
+                    borderColor: '#ffeb3b',
+                    fill: false,
+                    tension: 0.2
+                }]
+
+                
+            
+                
+            },
+            options: {
+                scales: {
+                    y: {
+                        beginAtZero: false
+                    }
+                },
+                plugins: {
+                    legend: {
+                        labels: {
+                            color: 'white'
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
